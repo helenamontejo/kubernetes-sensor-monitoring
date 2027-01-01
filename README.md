@@ -31,17 +31,17 @@ An alert fires when an average stays out of range for 20 seconds: temperature ab
 | Path | Content |
 |---|---|
 | `valderrivas/`, `valdebernardo/` | Kubernetes manifests, Prometheus rules and Alertmanager configuration of each cluster |
-| `desplegar.sh` | Deploys a phase (1 to 4) in both clusters |
+| `deploy.sh` | Deploys a phase (1 to 4) in both clusters |
 | `grafana/` | Grafana with its data sources and dashboard, run with Docker Compose |
-| `sensores/` | Scripts that start and stop the six sensors |
-| `acceso-windows/` | nginx proxy to open the web pages from Windows when the clusters run in WSL |
+| `sensors/` | Scripts that start and stop the six sensors |
+| `windows-access/` | nginx proxy to open the web pages from Windows when the clusters run in WSL |
 
 The phases are: 1, Pushgateway; 2, Prometheus; 3, Ingress; 4, alerts. Comments and resource names are in Spanish.
 
 ## How to run
 Docker, minikube, kubectl and Python 3 are needed.
 
-The sensor program, `fake_sensor.py`, was provided by the course and is not included. The scripts expect it in `sensores/`: it pushes the `temperatura` and `humedad` metrics to a Pushgateway. Each sensor is identified by its name (`instance`) and sends its coordinates (`lat`, `lon`) and unit (`unidades`) as labels, with the neighbourhood as the job name.
+The sensor program, `fake_sensor.py`, was provided by the course and is not included. The scripts expect it in `sensors/`: it pushes the `temperatura` and `humedad` metrics to a Pushgateway. Each sensor is identified by its name (`instance`) and sends its coordinates (`lat`, `lon`) and unit (`unidades`) as labels, with the neighbourhood as the job name.
 
 1. Start the two clusters with the Ingress addon:
 
@@ -62,8 +62,8 @@ The sensor program, `fake_sensor.py`, was provided by the course and is not incl
 
 4. Deploy the four phases, start the sensors and start Grafana:
 
-       for phase in 1 2 3 4; do ./desplegar.sh $phase; done
-       ./sensores/lanzar_sensores.sh normal
+       for phase in 1 2 3 4; do ./deploy.sh $phase; done
+       ./sensors/start_sensors.sh normal
        (cd grafana && docker compose up -d)
 
 Grafana is at http://localhost:3000. To trigger the alerts, start the sensors with `calor` or `frio` instead of `normal`.
