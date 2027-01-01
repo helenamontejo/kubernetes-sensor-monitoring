@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: alertmanager-valderrivas
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: alertas.valderrivas.monitor.es
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: alertmanager-valderrivas
+                port:
+                  number: 9093

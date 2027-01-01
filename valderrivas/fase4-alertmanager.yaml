@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alertmanager-valderrivas
+  labels:
+    app: alertmanager-valderrivas
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: alertmanager-valderrivas
+  template:
+    metadata:
+      labels:
+        app: alertmanager-valderrivas
+    spec:
+      containers:
+        - name: alertmanager
+          image: prom/alertmanager:v0.35.1
+          args:
+            - --config.file=/etc/alertmanager/alertmanager.yml
+            - --storage.path=/alertmanager
+            - --web.external-url=http://alertas.valderrivas.monitor.es/
+            - --web.route-prefix=/
+          ports:
+            - containerPort: 9093
+          livenessProbe:
+            httpGet:
+              path: /-/healthy
+              port: 9093
+          readinessProbe:
+            httpGet:
+              path: /-/ready
+              port: 9093
+          volumeMounts:
+            - name: configuracion
+              mountPath: /etc/alertmanager
+            - name: secretos
+              mountPath: /etc/alertmanager-secretos
+      volumes:
+        - name: configuracion
+          configMap:
+            name: alertmanager-valderrivas
+        # URL del webhook o token de Telegram: van en un Secret, no en los ficheros.
+        - name: secretos
+          secret:
+            secretName: alertmanager-valderrivas
+            optional: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: alertmanager-valderrivas
+spec:
+  type: ClusterIP
+  selector:
+    app: alertmanager-valderrivas
+  ports:
+    - port: 9093
+      targetPort: 9093

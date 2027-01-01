@@ -1,0 +1,16 @@
+services:
+  grafana:
+    image: grafana/grafana:13.4.1
+    container_name: grafana-p5
+    # Comparte la red del anfitrión: Grafana queda en http://localhost:3000
+    network_mode: host
+    # Mismos nombres que en /etc/hosts, para llegar a los Ingress de cada clúster.
+    extra_hosts:
+      - "valderrivas.monitor.es:192.168.49.2"
+      - "valdebernardo.monitor.es:192.168.58.2"
+    volumes:
+      - ./provisioning:/etc/grafana/provisioning:ro
+      - ./dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-datos:/var/lib/grafana
+volumes:
+  grafana-datos:

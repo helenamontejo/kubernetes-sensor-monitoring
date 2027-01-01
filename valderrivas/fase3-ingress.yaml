@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: prometheus-valderrivas
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: valderrivas.monitor.es
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: prometheus-valderrivas
+                port:
+                  number: 10000

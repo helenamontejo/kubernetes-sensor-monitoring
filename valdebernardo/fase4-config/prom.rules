@@ -1,0 +1,51 @@
+groups:
+  - name: temp_media
+    rules:
+      - record: temperatura_media # Temperatura media del barrio
+        expr: avg(temperatura)
+        labels:
+          job: valdebernardo
+          unidades: 'centígrados'
+  - name: hum_media
+    rules:
+      - record: humedad_media # Humedad media del barrio
+        expr: avg(humedad)
+        labels:
+          job: valdebernardo
+          unidades: '%'
+  - name: alertas_temperatura
+    rules:
+      - alert: TemperaturaMediaAlta
+        expr: temperatura_media > 35
+        for: 20s # La anomalía debe durar 20 s seguidos para activar la alerta
+        labels:
+          clase: temperatura
+        annotations:
+          summary: "Temperatura media alta en Valdebernardo"
+          description: "La temperatura media es {{ $value | printf \"%.1f\" }} grados (umbral: 35)."
+      - alert: TemperaturaMediaBaja
+        expr: temperatura_media < 0
+        for: 20s
+        labels:
+          clase: temperatura
+        annotations:
+          summary: "Temperatura media baja en Valdebernardo"
+          description: "La temperatura media es {{ $value | printf \"%.1f\" }} grados (umbral: 0)."
+  - name: alertas_humedad
+    rules:
+      - alert: HumedadMediaAlta
+        expr: humedad_media > 80
+        for: 20s
+        labels:
+          clase: humedad
+        annotations:
+          summary: "Humedad media alta en Valdebernardo"
+          description: "La humedad media es {{ $value | printf \"%.1f\" }} % (umbral: 80)."
+      - alert: HumedadMediaBaja
+        expr: humedad_media < 20
+        for: 20s
+        labels:
+          clase: humedad
+        annotations:
+          summary: "Humedad media baja en Valdebernardo"
+          description: "La humedad media es {{ $value | printf \"%.1f\" }} % (umbral: 20)."

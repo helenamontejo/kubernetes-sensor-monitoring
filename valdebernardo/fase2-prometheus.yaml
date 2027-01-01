@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus-valdebernardo
+  labels:
+    app: prometheus-valdebernardo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus-valdebernardo
+  template:
+    metadata:
+      labels:
+        app: prometheus-valdebernardo
+    spec:
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v3.17.0
+          args:
+            - --config.file=/etc/prometheus/prom.yml
+            - --storage.tsdb.path=/prometheus
+            # URL pública (la del Ingress); internamente se sirve desde la raíz.
+            - --web.external-url=http://valdebernardo.monitor.es/prometheus/
+            - --web.route-prefix=/
+          ports:
+            - containerPort: 9090
+          livenessProbe:
+            httpGet:
+              path: /-/healthy
+              port: 9090
+          readinessProbe:
+            httpGet:
+              path: /-/ready
+              port: 9090
+          volumeMounts:
+            - name: configuracion
+              mountPath: /etc/prometheus
+      volumes:
+        - name: configuracion
+          configMap:
+            name: prometheus-valdebernardo
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus-valdebernardo
+spec:
+  type: NodePort
+  selector:
+    app: prometheus-valdebernardo
+  ports:
+    - port: 10000
+      targetPort: 9090
+      nodePort: 30005

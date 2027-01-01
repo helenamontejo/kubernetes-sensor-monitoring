@@ -1,0 +1,20 @@
+route:
+  receiver: 'vacio'
+  group_by: ['alertname']
+  group_wait: 5s
+  group_interval: 30s
+  repeat_interval: 1h
+  routes:
+    - matchers:
+        - clase =~ "temperatura|humedad"
+      receiver: 'telegram'
+
+receivers:
+  # Destino por defecto: no envía nada.
+  - name: 'vacio'
+  - name: 'telegram'
+    telegram_configs:
+      # El token y el chat están en el Secret alertmanager-valdebernardo.
+      - bot_token_file: /etc/alertmanager-secretos/bot_token
+        chat_id_file: /etc/alertmanager-secretos/chat_id
+        send_resolved: true

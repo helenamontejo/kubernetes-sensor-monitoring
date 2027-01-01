@@ -1,0 +1,18 @@
+apiVersion: 1
+datasources:
+  # Las URL son las reglas de Ingress de cada barrio.
+  - name: Prometheus Valderrivas
+    uid: valderrivas
+    type: prometheus
+    access: proxy
+    url: http://valderrivas.monitor.es
+    isDefault: true
+    jsonData:
+      timeInterval: 2s
+  - name: Prometheus Valdebernardo
+    uid: valdebernardo
+    type: prometheus
+    access: proxy
+    url: http://valdebernardo.monitor.es/prometheus
+    jsonData:
+      timeInterval: 2s

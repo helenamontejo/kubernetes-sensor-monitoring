@@ -1,0 +1,23 @@
+global:
+  # Frecuencia con la que Prometheus pide métricas a PushGateway.
+  scrape_interval: 2s
+  # Frecuencia con la que se calculan las reglas. Por defecto es 1m: las medias
+  # se actualizarían una vez por minuto y las alertas de 20 s llegarían tarde.
+  evaluation_interval: 5s
+
+  external_labels:
+    monitor: 'medioambiente_valderrivas'
+    app: 'prometheus.valderrivas-p5'
+
+rule_files:
+  - '/etc/prometheus/prom.rules'
+
+scrape_configs:
+  - job_name: 'valderrivas'
+    # Conserva las etiquetas (job, instance) que envía el sensor.
+    honor_labels: true
+    # Conserva el instante en que PushGateway recibió cada medida.
+    honor_timestamps: true
+    static_configs:
+      # Nombre DNS y puerto del Service de PushGateway.
+      - targets: ['pushgateway-valderrivas:10000']

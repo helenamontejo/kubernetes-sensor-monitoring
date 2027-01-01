@@ -1,0 +1,19 @@
+route:
+  receiver: 'vacio'
+  group_by: ['alertname']
+  group_wait: 5s
+  group_interval: 30s
+  repeat_interval: 1h
+  routes:
+    - matchers:
+        - clase =~ "temperatura|humedad"
+      receiver: 'webhook'
+
+receivers:
+  # Destino por defecto: no envía nada.
+  - name: 'vacio'
+  - name: 'webhook'
+    webhook_configs:
+      # La URL está en el Secret alertmanager-valderrivas.
+      - url_file: /etc/alertmanager-secretos/webhook_url
+        send_resolved: true
