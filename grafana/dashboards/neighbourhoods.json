@@ -1,8 +1,8 @@
 {
-  "uid": "cnub-p5",
-  "title": "CNUB P5 - Sensores medioambientales",
+  "uid": "environmental-sensors",
+  "title": "Sensores medioambientales",
   "tags": [
-    "cnub"
+    "sensors"
   ],
   "timezone": "browser",
   "schemaVersion": 39,

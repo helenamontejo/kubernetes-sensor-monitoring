@@ -1,6 +1,6 @@
 apiVersion: 1
 providers:
-  - name: CNUB P5
+  - name: Environmental sensors
     type: file
     options:
       path: /var/lib/grafana/dashboards
