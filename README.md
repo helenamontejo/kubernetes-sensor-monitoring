@@ -1,6 +1,6 @@
 # Environmental sensor monitoring on Kubernetes
 
-Cloud computing coursework, completed in December 2026. Simulated temperature and humidity sensors in two neighbourhoods of Madrid (Valderrivas and Valdebernardo) are monitored with one Kubernetes cluster each. Prometheus collects the measurements and computes the neighbourhood averages, Alertmanager sends a notification when an average goes out of range and Grafana shows both neighbourhoods together.
+Completed in December 2026. Simulated temperature and humidity sensors in two neighbourhoods of Madrid (Valderrivas and Valdebernardo) are monitored with one Kubernetes cluster each. Prometheus collects the measurements and computes the neighbourhood averages, Alertmanager sends a notification when an average goes out of range and Grafana shows both neighbourhoods together.
 
 ![Grafana dashboard with the sensors of Valderrivas on a map and their temperature and humidity](images/grafana.png)
 
@@ -41,7 +41,7 @@ The phases are: 1, Pushgateway; 2, Prometheus; 3, Ingress; 4, alerts. Comments a
 ## How to run
 Docker, minikube, kubectl and Python 3 are needed.
 
-The sensor program, `fake_sensor.py`, was provided by the course and is not included. The scripts expect it in `sensors/`: it pushes the `temperatura` and `humedad` metrics to a Pushgateway. Each sensor is identified by its name (`instance`) and sends its coordinates (`lat`, `lon`) and unit (`unidades`) as labels, with the neighbourhood as the job name.
+The sensor program, `fake_sensor.py`, is third-party code and is not included. The scripts expect it in `sensors/`: it pushes the `temperatura` and `humedad` metrics to a Pushgateway. Each sensor is identified by its name (`instance`) and sends its coordinates (`lat`, `lon`) and unit (`unidades`) as labels, with the neighbourhood as the job name.
 
 1. Start the two clusters with the Ingress addon:
 
